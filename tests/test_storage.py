@@ -7,9 +7,9 @@ from datetime import date
 
 import pytest
 
-from taskpulse.exceptions import StorageError
-from taskpulse.models import Task
-from taskpulse.storage import JsonTaskStore
+from trackup.exceptions import StorageError
+from trackup.models import Task
+from trackup.storage import JsonTaskStore
 
 
 def make_task(task_id: str = "T0001", title: str = "Stored task") -> Task:

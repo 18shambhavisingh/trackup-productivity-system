@@ -6,8 +6,8 @@ from datetime import date, datetime, timedelta
 
 import pytest
 
-from taskpulse.exceptions import ValidationError
-from taskpulse.models import Task
+from trackup.exceptions import ValidationError
+from trackup.models import Task
 
 
 def make_task(**overrides) -> Task:

@@ -11,7 +11,7 @@ from pathlib import Path
 from . import config, ui, validators
 from .analytics import ProductivityAnalyzer
 from .charts import generate_all
-from .exceptions import TaskPulseError, ValidationError
+from .exceptions import TrackUpError, ValidationError
 from .logsetup import setup_logging
 from .reports import generate_reports
 from .task_manager import TaskManager
@@ -24,9 +24,9 @@ logger = logging.getLogger(__name__)
 # --------------------------------------------------------------------------- #
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="taskpulse",
+        prog="trackup",
         description=(
-            "TaskPulse - an integrated productivity management system for "
+            "Track Up - an integrated productivity management system for "
             "tasks, analytics and visual insights."
         ),
         epilog=(
@@ -55,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="generate every chart and the Markdown/CSV report",
     )
     parser.add_argument("--no-color", action="store_true", help="disable ANSI colour")
-    parser.add_argument("--version", action="version", version=f"TaskPulse {config.VERSION}")
+    parser.add_argument("--version", action="version", version=f"Track Up {config.VERSION}")
     return parser
 
 
@@ -64,11 +64,11 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     ui.configure_colour(ui.colour_supported() and not args.no_color)
     setup_logging()
-    logger.info("TaskPulse %s started with %s", config.VERSION, vars(args))
+    logger.info("Track Up %s started with %s", config.VERSION, vars(args))
 
     try:
         manager = TaskManager()
-    except TaskPulseError as exc:
+    except TrackUpError as exc:
         print(f"\n  {ui.paint('[x]', ui.RED)} Could not open the task store: {exc}")
         print("      Run 'python main.py --reset' to start with an empty store.")
         return 2
@@ -207,7 +207,7 @@ def task_menu(manager: TaskManager) -> None:
             action(manager)
         except ValidationError as exc:
             print(f"  {ui.paint('x', ui.RED)} {exc}")
-        except TaskPulseError as exc:
+        except TrackUpError as exc:
             print(f"  {ui.paint('x', ui.RED)} {exc}")
 
 
@@ -286,7 +286,7 @@ def data_menu(manager: TaskManager) -> None:
             try:
                 created = manager.seed_demo(count=count)
                 print(f"  Seeded {created} sample task(s).")
-            except TaskPulseError as exc:
+            except TrackUpError as exc:
                 print(f"  {ui.paint('x', ui.RED)} {exc}")
         elif choice == "2":
             if not ui.ask_yes_no(
@@ -301,7 +301,7 @@ def data_menu(manager: TaskManager) -> None:
             try:
                 path = manager.backup_now()
                 print(f"  Backup written to {_display(path)}")
-            except TaskPulseError as exc:
+            except TrackUpError as exc:
                 print(f"  {ui.paint('x', ui.RED)} {exc}")
         elif choice == "4":
             print(f"  Task store : {_display(config.TASKS_FILE)}")
@@ -799,7 +799,7 @@ def run_demo(manager: TaskManager) -> int:
     for label, attempt in invalid_cases:
         try:
             attempt()
-        except TaskPulseError as exc:
+        except TrackUpError as exc:
             print(f"  {ui.paint('REJECTED', ui.RED):<18} {label:<26} -> {exc}")
         else:  # pragma: no cover - defensive
             print(f"  UNEXPECTED PASS     {label}")

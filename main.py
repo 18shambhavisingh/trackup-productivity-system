@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TaskPulse launcher.
+"""Track Up launcher.
 
 Run from the project root:
 
@@ -8,7 +8,7 @@ Run from the project root:
     python main.py --seed     create the sample dataset
     python main.py --report   regenerate charts and reports
 
-The application code lives in ``src/taskpulse``; this file only puts that
+The application code lives in ``src/trackup``; this file only puts that
 folder on the import path so the project works without installation.
 """
 
@@ -22,7 +22,7 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from taskpulse.cli import main  # noqa: E402  (path setup must run first)
+from trackup.cli import main  # noqa: E402  (path setup must run first)
 
 if __name__ == "__main__":
     raise SystemExit(main())

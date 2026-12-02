@@ -1,0 +1,78 @@
+
+==========================================================================
+  Track Up 1.0.0  |  Integrated Productivity Management System
+==========================================================================
+  Tasks: 141   Completed: 105   Overdue: 23   Productivity score: 76.4/100
+  ------------------------------------------------------------------------
+  [1] Task management    add, update, search, complete, delete
+  [2] Analytics          summary, insights, breakdowns, trends
+  [3] Charts & reports   PNG charts, Markdown report, metrics CSV
+  [4] Data maintenance   seed, reset, backup, file locations
+  [5] Help / about       field rules, scoring, quick guide
+  [0] Exit
+
+Select an option: 2
+
+--- Analytics & insights --------------------------------------------------
+  [1] Summary dashboard
+  [2] Insight statements
+  [3] Category & priority breakdown
+  [4] Weekly trend
+  [0] Back
+
+Select an option: 1
+
+--- Productivity summary --------------------------------------------------
+  Metric                                 Value
+  ----------------------  --------------------
+  Total tasks                              141
+  Completed                                105
+  Pending                                   20
+  In progress                                9
+  Cancelled                                  7
+  Active                                    29
+  Overdue                 23 (5 high priority)
+  Completion rate                        78.4%
+  On-time rate                           70.5%
+  Average completion                 4.29 days
+  Estimate accuracy                      71.5%
+  Avg estimated / actual       78.9 / 84.0 min
+  Productivity score                  76.4/100
+  Current streak                      3 day(s)
+  Top category                           Study
+  Busiest window                  Sunday 16:00
+  Active / tracked weeks               11 / 11
+
+  Active tasks needing attention:
+  ID     Title                               Category  Priority  Due         Status
+  -----  ----------------------------------  --------  --------  ----------  -----------
+  T0003  Complete statistics assignment      Study     High      2026-10-07  Pending
+  T0058  Optimise the database query         Work      High      2026-10-22  In Progress
+  T0043  Revise DBMS normalization           Study     High      2026-10-23  In Progress
+  T0073  Revise DBMS normalization - week 4  Study     High      2026-11-10  Pending
+  T0088  Plan the semester revision sche...  Study     High      2026-11-16  In Progress
+
+--- Analytics & insights --------------------------------------------------
+  [1] Summary dashboard
+  [2] Insight statements
+  [3] Category & priority breakdown
+  [4] Weekly trend
+  [0] Back
+
+Select an option: 0
+
+==========================================================================
+  Track Up 1.0.0  |  Integrated Productivity Management System
+==========================================================================
+  Tasks: 141   Completed: 105   Overdue: 23   Productivity score: 76.4/100
+  ------------------------------------------------------------------------
+  [1] Task management    add, update, search, complete, delete
+  [2] Analytics          summary, insights, breakdowns, trends
+  [3] Charts & reports   PNG charts, Markdown report, metrics CSV
+  [4] Data maintenance   seed, reset, backup, file locations
+  [5] Help / about       field rules, scoring, quick guide
+  [0] Exit
+
+Select an option: 0
+
+  Goodbye. Your tasks are saved.

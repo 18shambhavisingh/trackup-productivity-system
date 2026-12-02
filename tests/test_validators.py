@@ -6,8 +6,8 @@ from datetime import date, datetime, timedelta
 
 import pytest
 
-from taskpulse import validators
-from taskpulse.exceptions import ValidationError
+from trackup import validators
+from trackup.exceptions import ValidationError
 
 
 # --------------------------------------------------------------------------- #

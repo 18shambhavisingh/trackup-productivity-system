@@ -14,8 +14,8 @@ MAIN = PROJECT_ROOT / "main.py"
 
 def run_cli(tmp_path: Path, args: list[str], stdin: str = "") -> subprocess.CompletedProcess:
     env = os.environ.copy()
-    env["TASKPULSE_DATA_DIR"] = str(tmp_path / "data")
-    env["TASKPULSE_OUTPUT_DIR"] = str(tmp_path / "output")
+    env["TRACKUP_DATA_DIR"] = str(tmp_path / "data")
+    env["TRACKUP_OUTPUT_DIR"] = str(tmp_path / "output")
     env["PYTHONIOENCODING"] = "utf-8"
     env["NO_COLOR"] = "1"
     return subprocess.run(

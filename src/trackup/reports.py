@@ -59,7 +59,7 @@ def write_markdown_report(
     generated = datetime.now().strftime("%d %B %Y, %H:%M")
 
     lines: list[str] = []
-    lines.append("# TaskPulse Productivity Report")
+    lines.append("# Track Up Productivity Report")
     lines.append("")
     lines.append(f"*Generated on {generated} by `python main.py --report`.*")
     lines.append("")
@@ -169,7 +169,7 @@ def write_markdown_report(
     lines.append("---")
     lines.append("")
     lines.append(
-        "Report produced by the TaskPulse analytics module "
+        "Report produced by the Track Up analytics module "
         f"(v{config.VERSION}) using pandas and matplotlib."
     )
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -211,7 +211,7 @@ def render_console_png(
     text: str,
     path: str | Path,
     *,
-    title: str = "TaskPulse console session",
+    title: str = "Track Up console session",
     font_size: float = 7.4,
     max_lines: int = 90,
 ) -> Path:

@@ -1,6 +1,6 @@
-# TaskPulse Productivity Report
+# Track Up Productivity Report
 
-*Generated on 02 December 2026, 21:13 by `python main.py --report`.*
+*Generated on 02 December 2026, 22:32 by `python main.py --report`.*
 
 ## 1. Executive summary
 
@@ -134,4 +134,4 @@ The **productivity score** is a weighted blend of completion rate (40%), on-time
 
 ---
 
-Report produced by the TaskPulse analytics module (v1.0.0) using pandas and matplotlib.
+Report produced by the Track Up analytics module (v1.0.0) using pandas and matplotlib.

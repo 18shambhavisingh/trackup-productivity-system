@@ -20,7 +20,7 @@ REQUIRED_FIELDS = ("task_id", "title", "category", "priority", "due_date")
 
 @dataclass
 class Task:
-    """A single unit of work tracked by TaskPulse."""
+    """A single unit of work tracked by Track Up."""
 
     task_id: str
     title: str

@@ -7,8 +7,8 @@ from datetime import date, datetime, timedelta
 import pandas as pd
 import pytest
 
-from taskpulse.analytics import ProductivityAnalyzer
-from taskpulse.models import Task
+from trackup.analytics import ProductivityAnalyzer
+from trackup.models import Task
 
 TODAY = date(2026, 12, 1)
 

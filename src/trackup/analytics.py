@@ -1,6 +1,6 @@
 """Productivity analysis powered by pandas.
 
-The analyzer accepts the list of :class:`~taskpulse.models.Task` objects and
+The analyzer accepts the list of :class:`~trackup.models.Task` objects and
 exposes tidy DataFrames plus a single ``summary()`` dictionary.  All metrics
 are defensive: an empty or partially filled store returns zeros instead of
 raising, which is what keeps the CLI alive on first run.

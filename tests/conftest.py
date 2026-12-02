@@ -16,8 +16,8 @@ SRC_DIR = PROJECT_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from taskpulse.storage import JsonTaskStore  # noqa: E402
-from taskpulse.task_manager import TaskManager  # noqa: E402
+from trackup.storage import JsonTaskStore  # noqa: E402
+from trackup.task_manager import TaskManager  # noqa: E402
 
 
 @pytest.fixture()

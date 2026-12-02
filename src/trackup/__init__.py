@@ -1,4 +1,4 @@
-"""TaskPulse - an integrated productivity management system.
+"""Track Up - an integrated productivity management system.
 
 The package is organised in layers so that each concern can be tested in
 isolation:

@@ -1,0 +1,21 @@
+usage: trackup [-h] [--seed] [--count N] [--reset] [--demo] [--report]
+               [--no-color] [--version]
+
+Track Up - an integrated productivity management system for tasks, analytics and visual insights.
+
+options:
+  -h, --help  show this help message and exit
+  --seed      seed a realistic sample dataset
+  --count N   number of sample tasks for --seed (default: 140)
+  --reset     delete the task store and archive
+  --demo      run a scripted end-to-end demonstration
+  --report    generate every chart and the Markdown/CSV report
+  --no-color  disable ANSI colour
+  --version   show program's version number and exit
+
+Examples:
+  python main.py                 open the interactive menu
+  python main.py --seed          create 140 sample tasks
+  python main.py --demo          run the scripted end-to-end demo
+  python main.py --report        regenerate charts and reports
+  python main.py --reset         delete all task data

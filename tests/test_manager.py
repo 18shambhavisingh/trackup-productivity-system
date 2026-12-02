@@ -7,15 +7,15 @@ from datetime import date, datetime, timedelta
 
 import pytest
 
-from taskpulse import config
-from taskpulse.exceptions import (
+from trackup import config
+from trackup.exceptions import (
     DuplicateTaskError,
     TaskNotFoundError,
-    TaskPulseError,
+    TrackUpError,
     ValidationError,
 )
-from taskpulse.models import Task
-from taskpulse.task_manager import TaskManager
+from trackup.models import Task
+from trackup.task_manager import TaskManager
 
 TODAY = date.today()
 
@@ -77,7 +77,7 @@ def test_update_changes_valid_fields(manager: TaskManager):
 
 def test_update_rejects_unknown_fields(manager: TaskManager):
     task = add(manager)
-    with pytest.raises(TaskPulseError, match="Cannot update"):
+    with pytest.raises(TrackUpError, match="Cannot update"):
         manager.update_task(task.task_id, status_code="Completed")
 
 
@@ -100,7 +100,7 @@ def test_complete_sets_timestamp_and_actual_minutes(manager: TaskManager):
 def test_completing_twice_is_rejected(manager: TaskManager):
     task = add(manager)
     manager.complete_task(task.task_id)
-    with pytest.raises(TaskPulseError, match="already"):
+    with pytest.raises(TrackUpError, match="already"):
         manager.complete_task(task.task_id)
 
 
@@ -115,7 +115,7 @@ def test_reopen_clears_completion_data(manager: TaskManager):
 
 def test_reopen_pending_task_is_rejected(manager: TaskManager):
     task = add(manager)
-    with pytest.raises(TaskPulseError, match="not completed"):
+    with pytest.raises(TrackUpError, match="not completed"):
         manager.reopen_task(task.task_id)
 
 

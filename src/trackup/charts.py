@@ -1,4 +1,4 @@
-"""Matplotlib charts for TaskPulse.
+"""Matplotlib charts for Track Up.
 
 Each chart is a standalone PNG that can be dropped into the report, and the
 same plotting helpers are reused for the combined dashboard.  Every function
@@ -364,7 +364,7 @@ def dashboard_chart(analyzer: ProductivityAnalyzer, path: str | Path) -> Path:
     _plot_heatmap(axes[1, 1], analyzer)
     summary = analyzer.summary()
     fig.suptitle(
-        f"TaskPulse Productivity Dashboard  |  {summary['completed']} completed  "
+        f"Track Up Productivity Dashboard  |  {summary['completed']} completed  "
         f"{summary['completion_rate']:.0f}% completion  "
         f"score {summary['productivity_score']:.0f}/100",
         fontsize=14,

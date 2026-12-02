@@ -18,7 +18,7 @@ from . import config, validators
 from .exceptions import (
     DuplicateTaskError,
     TaskNotFoundError,
-    TaskPulseError,
+    TrackUpError,
     ValidationError,
 )
 from .models import Task
@@ -328,7 +328,7 @@ class TaskManager:
         }
         unknown = sorted(set(changes) - allowed)
         if unknown:
-            raise TaskPulseError("Cannot update field(s): " + ", ".join(unknown))
+            raise TrackUpError("Cannot update field(s): " + ", ".join(unknown))
 
         updates: dict[str, Any] = {}
         if "title" in changes:
@@ -374,14 +374,14 @@ class TaskManager:
     def complete_task(self, task_id: str, actual_minutes: object = None) -> Task:
         task = self.get_task(task_id)
         if task.status == "Completed":
-            raise TaskPulseError(f"{task.task_id} is already marked as completed.")
+            raise TrackUpError(f"{task.task_id} is already marked as completed.")
         extra = {} if actual_minutes in (None, "") else {"actual_minutes": actual_minutes}
         return self.update_task(task_id, status="Completed", **extra)
 
     def reopen_task(self, task_id: str) -> Task:
         task = self.get_task(task_id)
         if task.status != "Completed":
-            raise TaskPulseError(f"{task.task_id} is not completed, so it cannot be reopened.")
+            raise TrackUpError(f"{task.task_id} is not completed, so it cannot be reopened.")
         return self.update_task(task_id, status="Pending")
 
     def delete_task(self, task_id: str, *, hard: bool = False) -> Task:
@@ -504,7 +504,7 @@ class TaskManager:
                 task = self._make_task(**kwargs)
                 self.tasks.append(task)  # keep IDs advancing within the batch
                 added.append(task)
-            except TaskPulseError as exc:
+            except TrackUpError as exc:
                 errors.append((line_number, str(exc)))
                 logger.warning("CSV line %s rejected: %s", line_number, exc)
         if added:

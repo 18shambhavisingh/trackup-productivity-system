@@ -15,8 +15,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from taskpulse import config  # noqa: E402
-from taskpulse.task_manager import TaskManager  # noqa: E402
+from trackup import config  # noqa: E402
+from trackup.task_manager import TaskManager  # noqa: E402
 
 
 def main() -> int:

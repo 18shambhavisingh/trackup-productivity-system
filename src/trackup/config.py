@@ -1,4 +1,4 @@
-"""Central configuration for TaskPulse.
+"""Central configuration for Track Up.
 
 Every tunable business rule lives here so that the design described in the
 report is traceable to a single source of truth.
@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-APP_NAME = "TaskPulse"
+APP_NAME = "Track Up"
 APP_SUBTITLE = "Integrated Productivity Management System"
 VERSION = "1.0.0"
 
@@ -25,8 +25,8 @@ def _path_from_env(variable: str, default: Path) -> Path:
     return Path(raw).expanduser().resolve()
 
 
-DATA_DIR = _path_from_env("TASKPULSE_DATA_DIR", PROJECT_ROOT / "data")
-OUTPUT_DIR = _path_from_env("TASKPULSE_OUTPUT_DIR", PROJECT_ROOT / "output")
+DATA_DIR = _path_from_env("TRACKUP_DATA_DIR", PROJECT_ROOT / "data")
+OUTPUT_DIR = _path_from_env("TRACKUP_OUTPUT_DIR", PROJECT_ROOT / "output")
 
 TASKS_FILE = DATA_DIR / "tasks.json"
 ARCHIVE_FILE = DATA_DIR / "archived_tasks.json"
@@ -37,7 +37,7 @@ CHARTS_DIR = OUTPUT_DIR / "charts"
 REPORTS_DIR = OUTPUT_DIR / "reports"
 TRACES_DIR = OUTPUT_DIR / "traces"
 LOGS_DIR = OUTPUT_DIR / "logs"
-LOG_FILE = LOGS_DIR / "taskpulse.log"
+LOG_FILE = LOGS_DIR / "trackup.log"
 SCREENSHOTS_DIR = PROJECT_ROOT / "docs" / "screenshots"
 
 SCHEMA_VERSION = 1

@@ -1,0 +1,109 @@
+
+==========================================================================
+  Track Up 1.0.0  |  Integrated Productivity Management System
+==========================================================================
+  Tasks: 141   Completed: 105   Overdue: 23   Productivity score: 76.4/100
+  ------------------------------------------------------------------------
+  [1] Task management    add, update, search, complete, delete
+  [2] Analytics          summary, insights, breakdowns, trends
+  [3] Charts & reports   PNG charts, Markdown report, metrics CSV
+  [4] Data maintenance   seed, reset, backup, file locations
+  [5] Help / about       field rules, scoring, quick guide
+  [0] Exit
+
+Select an option: 2
+
+--- Analytics & insights --------------------------------------------------
+  [1] Summary dashboard
+  [2] Insight statements
+  [3] Category & priority breakdown
+  [4] Weekly trend
+  [0] Back
+
+Select an option: 2
+
+--- Insights --------------------------------------------------------------
+  1. Most completed work comes from Study: 31 of 105 completions.
+  2. Finance tasks finish 91% of the time, compared with 67% for Other.
+  3. Completions are up 21% over the last four weeks compared with the four weeks before (47 vs 39).
+  4. 23 active task(s) are overdue, 5 of them high priority.
+  5. 70% of completed tasks met their due date and the average finish took 4.3 days.
+  6. Tasks take about 9% longer than estimated - add buffer time to your plans.
+  7. Most completions happen on Sunday around 16:00.
+  8. You are on a 3-day completion streak.
+
+
+--- Analytics & insights --------------------------------------------------
+  [1] Summary dashboard
+  [2] Insight statements
+  [3] Category & priority breakdown
+  [4] Weekly trend
+  [0] Back
+
+Select an option: 3
+
+--- Category breakdown ----------------------------------------------------
+  Category  Total  Completed  Active  Overdue   Rate
+  --------  -----  ---------  ------  -------  -----
+  Study        43         31      10        9  72.1%
+  Work         39         27      10        6  69.2%
+  Personal     21         17       4        3  81.0%
+  Health       15         12       2        2  80.0%
+  Finance      11         10       0        0  90.9%
+  Other        12          8       3        3  66.7%
+
+--- Priority breakdown ----------------------------------------------------
+  Priority  Total  Completed  Active  Overdue   Rate
+  --------  -----  ---------  ------  -------  -----
+  High         30         20       7        5  66.7%
+  Medium       63         50      11        9  79.4%
+  Low          48         35      11        9  72.9%
+
+--- Analytics & insights --------------------------------------------------
+  [1] Summary dashboard
+  [2] Insight statements
+  [3] Category & priority breakdown
+  [4] Weekly trend
+  [0] Back
+
+Select an option: 4
+
+--- Weekly trend (last 12 weeks) ------------------------------------------
+  Week starting  Created  Completed  Net
+  -------------  -------  ---------  ---
+  2026-09-21           6          2   -4
+  2026-09-28          10          4   -6
+  2026-10-05          19         13   -6
+  2026-10-12          19         15   -4
+  2026-10-19          10          7   -3
+  2026-10-26          16         10   -6
+  2026-11-02           8          7   -1
+  2026-11-09          17         13   -4
+  2026-11-16          13          9   -4
+  2026-11-23          18         12   -6
+  2026-11-30           5         13    8
+
+--- Analytics & insights --------------------------------------------------
+  [1] Summary dashboard
+  [2] Insight statements
+  [3] Category & priority breakdown
+  [4] Weekly trend
+  [0] Back
+
+Select an option: 0
+
+==========================================================================
+  Track Up 1.0.0  |  Integrated Productivity Management System
+==========================================================================
+  Tasks: 141   Completed: 105   Overdue: 23   Productivity score: 76.4/100
+  ------------------------------------------------------------------------
+  [1] Task management    add, update, search, complete, delete
+  [2] Analytics          summary, insights, breakdowns, trends
+  [3] Charts & reports   PNG charts, Markdown report, metrics CSV
+  [4] Data maintenance   seed, reset, backup, file locations
+  [5] Help / about       field rules, scoring, quick guide
+  [0] Exit
+
+Select an option: 0
+
+  Goodbye. Your tasks are saved.
