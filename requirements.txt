@@ -1,3 +1,5 @@
+"""Track Up needs pandas and matplotlib to run, and pytest for the tests."""
+
 pandas>=2.0
 matplotlib>=3.7
 pytest>=7.4

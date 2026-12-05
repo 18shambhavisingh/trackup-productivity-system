@@ -1,0 +1,55 @@
+
+========================================
+              TRACK UP
+   PRODUCTIVITY MANAGEMENT SYSTEM
+========================================
+1. Add New Task
+2. View All Tasks
+3. Update Task
+4. Delete Task
+5. Search Task
+6. View Productivity Report
+7. Generate Charts
+8. Exit
+========================================
+Enter your choice: Enter the task ID to update (for example T001): 
+Current task:
+  ID          : T002
+  Title       : Prepare for Maths test
+  Description : Revise chapters 4 and 5
+  Category    : Academic
+  Priority    : High
+  Due date    : 2026-12-06
+  Status      : Pending
+
+What do you want to update?
+1. Title
+2. Description
+3. Category
+4. Priority
+5. Due date
+6. Status
+0. Cancel
+Enter your choice: 
+Status options:
+  1. Pending
+  2. In Progress
+  3. Completed
+Choose status (1-3): 
+[OK] Task T002 updated successfully.
+
+========================================
+              TRACK UP
+   PRODUCTIVITY MANAGEMENT SYSTEM
+========================================
+1. Add New Task
+2. View All Tasks
+3. Update Task
+4. Delete Task
+5. Search Task
+6. View Productivity Report
+7. Generate Charts
+8. Exit
+========================================
+Enter your choice: 
+Thank you for using Track Up. Goodbye!

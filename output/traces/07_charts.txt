@@ -1,0 +1,40 @@
+
+========================================
+              TRACK UP
+   PRODUCTIVITY MANAGEMENT SYSTEM
+========================================
+1. Add New Task
+2. View All Tasks
+3. Update Task
+4. Delete Task
+5. Search Task
+6. View Productivity Report
+7. Generate Charts
+8. Exit
+========================================
+Enter your choice: 
+Generating charts, please wait...
+
+Charts saved:
+  C:\Users\SHAMBHAVI\OneDrive\Documents\Default Project\output\charts\status_pie.png
+  C:\Users\SHAMBHAVI\OneDrive\Documents\Default Project\output\charts\category_tasks.png
+  C:\Users\SHAMBHAVI\OneDrive\Documents\Default Project\output\charts\priority_tasks.png
+  C:\Users\SHAMBHAVI\OneDrive\Documents\Default Project\output\charts\completion_over_time.png
+
+Report saved: C:\Users\SHAMBHAVI\OneDrive\Documents\Default Project\output\reports\latest_report.md
+
+========================================
+              TRACK UP
+   PRODUCTIVITY MANAGEMENT SYSTEM
+========================================
+1. Add New Task
+2. View All Tasks
+3. Update Task
+4. Delete Task
+5. Search Task
+6. View Productivity Report
+7. Generate Charts
+8. Exit
+========================================
+Enter your choice: 
+Thank you for using Track Up. Goodbye!

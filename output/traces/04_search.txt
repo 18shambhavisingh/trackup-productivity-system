@@ -1,0 +1,39 @@
+
+========================================
+              TRACK UP
+   PRODUCTIVITY MANAGEMENT SYSTEM
+========================================
+1. Add New Task
+2. View All Tasks
+3. Update Task
+4. Delete Task
+5. Search Task
+6. View Productivity Report
+7. Generate Charts
+8. Exit
+========================================
+Enter your choice: Enter a word to search for: 
+Search results for 'python':
+
+ID    Title                              Category   Priority Due Date     Status
+-----------------------------------------------------------------------------------------------
+T010  Practice Python loops              Academic   Medium   2026-11-29   Completed
+T001  Complete Python assignment         Academic   High     2026-12-05   Completed
+
+Total: 2 task(s)
+
+========================================
+              TRACK UP
+   PRODUCTIVITY MANAGEMENT SYSTEM
+========================================
+1. Add New Task
+2. View All Tasks
+3. Update Task
+4. Delete Task
+5. Search Task
+6. View Productivity Report
+7. Generate Charts
+8. Exit
+========================================
+Enter your choice: 
+Thank you for using Track Up. Goodbye!
