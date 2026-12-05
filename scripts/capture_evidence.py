@@ -21,9 +21,8 @@ for folder in (PROJECT_ROOT, SCRIPT_DIR):
         sys.path.insert(0, str(folder))
 
 from generate_sample_data import build_sample_tasks  # noqa: E402
-from trackup import config  # noqa: E402
-from trackup.reports import render_console_png  # noqa: E402
-from trackup.storage import save_tasks  # noqa: E402
+from reports import draw_charts, render_console_png, write_report  # noqa: E402
+from storage import save  # noqa: E402
 
 TRACES_DIR = PROJECT_ROOT / "output" / "traces"
 SCREENSHOTS_DIR = PROJECT_ROOT / "docs" / "screenshots"
@@ -67,11 +66,17 @@ def run_app(user_input):
 
     with tempfile.TemporaryDirectory() as temp_dir:
         data_file = Path(temp_dir) / "tasks.json"
-        save_tasks(build_sample_tasks(), data_file)
-        env["TRACKUP_DATA_FILE"] = str(data_file)
+        save(build_sample_tasks(), data_file)
 
         result = subprocess.run(
-            [sys.executable, str(PROJECT_ROOT / "main.py")],
+            [
+                sys.executable,
+                str(PROJECT_ROOT / "main.py"),
+                "--data",
+                str(data_file),
+                "--charts",
+                str(PROJECT_ROOT / "output" / "charts"),
+            ],
             input=user_input,
             capture_output=True,
             text=True,
@@ -115,15 +120,13 @@ def main():
         print(f"  {name}: {len(output.splitlines())} lines")
 
     print("Rebuilding the clean sample data, charts and report...")
-    tasks = build_sample_tasks()
-    save_tasks(tasks)
+    rows = build_sample_tasks()
+    save(rows)
 
-    from trackup import charts, reports
-
-    chart_paths = charts.generate_all_charts(tasks)
-    reports.write_markdown_report(tasks, chart_paths=chart_paths)
-    print(f"  {len(chart_paths)} charts written to {config.CHARTS_DIR}")
-    print(f"  report written to {config.REPORTS_DIR / 'latest_report.md'}")
+    chart_paths = draw_charts(rows)
+    write_report(rows, chart_paths=chart_paths)
+    print(f"  {len(chart_paths)} charts written to {PROJECT_ROOT / 'output' / 'charts'}")
+    print(f"  report written to {PROJECT_ROOT / 'output' / 'reports' / 'latest_report.md'}")
 
     print("\nDone.")
     print(f"  traces      : {TRACES_DIR}")

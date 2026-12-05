@@ -30,8 +30,8 @@ from reportlab.platypus import (  # noqa: E402
     TableStyle,
 )
 
-from trackup.analytics import summarize  # noqa: E402
-from trackup.storage import load_tasks  # noqa: E402
+from reports import summary as summarize  # noqa: E402
+from storage import load  # noqa: E402
 
 OUTPUT_PDF = PROJECT_ROOT / "docs" / "TrackUp_Capstone_Report.pdf"
 CHARTS = PROJECT_ROOT / "output" / "charts"
@@ -209,7 +209,7 @@ def page_footer(canvas, doc):
 
 
 def build():
-    tasks = load_tasks()
+    tasks = load()
     summary = summarize(tasks)
 
     story = []
@@ -315,20 +315,16 @@ def build():
     story.append(
         Preformatted(
             "trackup-productivity-system/\n"
-            "|-- main.py                 starts the program\n"
-            "|-- trackup/\n"
-            "|   |-- config.py           categories, priorities and file paths\n"
-            "|   |-- storage.py          reads and writes tasks.json\n"
-            "|   |-- manager.py          add, update, delete, search and validation\n"
-            "|   |-- analytics.py        pandas calculations\n"
-            "|   |-- charts.py           four matplotlib charts\n"
-            "|   |-- reports.py          text report and console screenshots\n"
-            "|   `-- app.py              the menu and user input\n"
+            "|-- main.py                 menu and user input\n"
+            "|-- tasks.py                validation and task operations\n"
+            "|-- storage.py              reads and writes tasks.json\n"
+            "|-- reports.py              pandas summary and matplotlib charts\n"
             "|-- data/tasks.json         saved task records\n"
             "|-- output/charts/          generated chart images\n"
             "|-- output/reports/         generated report\n"
             "|-- docs/                   report, test plan and screenshots\n"
-            "`-- tests/                  46 automated tests",
+            "|-- scripts/                sample data, evidence and PDF tools\n"
+            "`-- tests/                  40 automated tests",
             styles["CodeBlock"],
         )
     )
@@ -399,7 +395,7 @@ def build():
     story.append(paragraph("4. Phase 3 - Analysis and Charts", "Section"))
     story.append(
         paragraph(
-            "The analytics module converts the task list into a pandas DataFrame. "
+            "The reports module converts the task list into a pandas DataFrame. "
             "It then calculates totals, the completion percentage and the number of "
             "tasks in each category and priority. The sample data contains "
             f"{summary['total']} tasks."
@@ -482,23 +478,22 @@ def build():
     story.append(paragraph("5. Phase 4 - Testing and Errors", "Section"))
     story.append(
         paragraph(
-            "The project includes 46 automated tests. They cover validation, file "
-            "storage, task operations, pandas calculations, chart generation, report "
-            "generation and complete menu sessions."
+            "The project includes 40 automated tests written with the built-in "
+            "unittest library. They cover validation, file storage, task operations, "
+            "pandas calculations, chart generation, report generation and complete "
+            "menu sessions."
         )
     )
     story.append(
         table(
             [
-                ["Test file", "What it checks", "Cases"],
-                ["test_storage.py", "Save, load, missing file, damaged JSON, bad records", "5"],
-                ["test_manager.py", "Validation, add, update, delete, search and sorting", "22"],
-                ["test_analytics.py", "Totals, completion rate, category and priority counts", "8"],
-                ["test_charts.py", "All four charts are created, including empty data", "2"],
-                ["test_reports.py", "Text report, Markdown report and screenshot image", "3"],
-                ["test_app.py", "Real menu sessions through the command line", "6"],
+                ["Test group", "What it checks", "Cases"],
+                ["StorageTests", "Save, load, missing file, damaged JSON, bad records", "5"],
+                ["TaskTests", "Validation, add, update, delete, search and sorting", "20"],
+                ["ReportTests", "Totals, charts, Markdown report and screenshot image", "10"],
+                ["MenuTests", "Real menu sessions through the command line", "5"],
             ],
-            widths=[4.4 * cm, 10.5 * cm, 1.7 * cm],
+            widths=[4.0 * cm, 10.9 * cm, 1.7 * cm],
         )
     )
     story.append(Spacer(1, 0.4 * cm))
@@ -582,7 +577,7 @@ def build():
             "Track Up meets the six features described in the project brief. It "
             "manages tasks, saves them in a JSON file, analyses them with pandas and "
             "draws the four required charts with matplotlib. Invalid input is handled "
-            "with clear messages instead of tracebacks, and 46 automated tests check "
+            "with clear messages instead of tracebacks, and 40 automated tests check "
             "the main behaviour."
         )
     )
@@ -599,6 +594,8 @@ def build():
             "python -m pip install -r requirements.txt\n"
             "python main.py\n"
             "python -m pytest\n\n"
+            "# optional: use another task file or chart folder\n"
+            "python main.py --data my_tasks.json --charts my_charts\n\n"
             "# optional: rebuild the charts, report and PDF\n"
             "python scripts/generate_sample_data.py\n"
             "python scripts/capture_evidence.py\n"

@@ -21,7 +21,7 @@ file, so the data remains available after the program is closed.
 The project uses beginner-level Python concepts: variables, lists, dictionaries,
 conditions, loops, functions, file handling and exception handling. Pandas is
 used for the productivity calculations and matplotlib for the four required
-charts. The sample file contains 15 student tasks, and 46 automated tests check
+charts. The sample file contains 15 student tasks, and 40 automated tests check
 the main behaviour.
 
 ---
@@ -102,25 +102,22 @@ Invalid choices show a message and display the menu again.
 
 ```text
 trackup-productivity-system/
-├── main.py                 starts the program
-├── trackup/
-│   ├── config.py           categories, priorities and file paths
-│   ├── storage.py          reads and writes tasks.json
-│   ├── manager.py          add, update, delete, search and validation
-│   ├── analytics.py        pandas calculations
-│   ├── charts.py           four matplotlib charts
-│   ├── reports.py          text report and console screenshots
-│   └── app.py              the menu and user input
+├── main.py                 menu and user input
+├── tasks.py                validation and task operations
+├── storage.py              reads and writes tasks.json
+├── reports.py              pandas summary and matplotlib charts
 ├── data/tasks.json         saved task records
 ├── output/charts/          generated chart images
 ├── output/reports/         generated report
 ├── docs/                   report, test plan and screenshots
-└── tests/                  46 automated tests
+├── scripts/                sample data, evidence and PDF tools
+└── tests/                  40 automated tests
 ```
 
 Each module has one clear job. `storage.py` only deals with the file,
-`manager.py` only deals with tasks, and `app.py` only deals with the menu and
-user input. This makes the program easier to read and test.
+`tasks.py` only deals with task rules and operations, and `main.py` only deals
+with the menu, user input and printing. This makes the program easy to read
+and easy to explain.
 
 ### 3.2 Saving the tasks
 
@@ -176,7 +173,7 @@ JSON, a friendly `StorageError` message is shown instead of a traceback.
 
 ### 4.1 Pandas analysis
 
-The analytics module converts the task list into a pandas DataFrame. It then
+The reports module converts the task list into a pandas DataFrame. It then
 calculates:
 
 * total tasks;
@@ -244,20 +241,18 @@ chart shows how the number of completed tasks grows over time.
 python -m pytest
 ```
 
-**46 tests pass.** The test files are:
+**40 tests pass.** The tests are in one file, `tests/test_trackup.py`:
 
-| Test file | What it checks | Cases |
+| Test group | What it checks | Cases |
 | --- | --- | ---: |
-| `tests/test_storage.py` | Save, load, missing file, damaged JSON, bad records | 5 |
-| `tests/test_manager.py` | Validation, add, update, delete, search and sorting | 22 |
-| `tests/test_analytics.py` | Totals, completion rate, category and priority counts | 8 |
-| `tests/test_charts.py` | All four charts are created, including empty data | 2 |
-| `tests/test_reports.py` | Text report, Markdown report and screenshot image | 3 |
-| `tests/test_app.py` | Real menu sessions through the command line | 6 |
+| `StorageTests` | Save, load, missing file, damaged JSON, bad records | 5 |
+| `TaskTests` | Validation, add, update, delete, search and sorting | 20 |
+| `ReportTests` | Totals, four charts, Markdown report and screenshot image | 10 |
+| `MenuTests` | Real menu sessions through the command line | 5 |
 
 ### 5.2 Manual test cases
 
-The 10 manual cases are listed in [`TEST_PLAN.md`](TEST_PLAN.md). They include
+The 18 manual cases are listed in [`TEST_PLAN.md`](TEST_PLAN.md). They include
 a title that is too short, an impossible date, a wrong priority, an invalid
 menu choice, updating a status, deleting a task, searching, generating charts
 and opening a damaged task file.
@@ -306,7 +301,7 @@ also saved in `output/traces` so the evidence can be checked.
 Track Up meets the six features described in the project brief. It manages
 tasks, saves them in a JSON file, analyses them with pandas and draws the four
 required charts with matplotlib. Invalid input is handled with clear messages
-instead of tracebacks, and 46 automated tests check the main behaviour.
+instead of tracebacks, and 40 automated tests check the main behaviour.
 
 The project is intentionally small so that every part can be explained during
 the demonstration. Future improvements could include a graphical interface,
@@ -319,6 +314,9 @@ recurring tasks, reminders and a database instead of a JSON file.
 ```bash
 python -m pip install -r requirements.txt
 python main.py
+
+# optional: another task file or chart folder
+python main.py --data my_tasks.json --charts my_charts
 
 python -m pytest
 

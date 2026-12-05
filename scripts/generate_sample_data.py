@@ -8,7 +8,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from trackup.storage import save_tasks  # noqa: E402
+from storage import save  # noqa: E402
+
+
 def build_sample_tasks():
     """Return a small, realistic set of student tasks."""
     raw = [
@@ -67,8 +69,9 @@ def build_sample_tasks():
 
 def main():
     """Write the sample tasks to data/tasks.json."""
-    path = save_tasks(build_sample_tasks())
-    print(f"Created {len(build_sample_tasks())} sample tasks in {path}")
+    rows = build_sample_tasks()
+    path = save(rows)
+    print(f"Created {len(rows)} sample tasks in {path}")
     return 0
 
 

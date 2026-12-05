@@ -29,7 +29,7 @@ Priority options:
   2. Medium
   3. Low
 Choose priority (1-3):   Error: please enter a number from 1 to 3.
-Choose priority (1-3): Due date (YYYY-MM-DD):   Error: Invalid date. Please use YYYY-MM-DD, for example 2026-12-05.
+Choose priority (1-3): Due date (YYYY-MM-DD):   Error: Use a real date in YYYY-MM-DD format.
 Due date (YYYY-MM-DD): 
 Status options:
   1. Pending

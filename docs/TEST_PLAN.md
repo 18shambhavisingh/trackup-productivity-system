@@ -28,8 +28,13 @@ input shown below. The automated tests in `tests/` cover the same behaviour.
 
 ```text
 $ python -m pytest
-46 passed
+40 passed
 ```
 
-The automated suite covers validation, storage, task operations, analytics,
-charts, reports and real menu sessions.
+The automated suite covers validation, storage, task operations, pandas
+calculations, charts, reports and real menu sessions. It can also be run with
+the built-in runner:
+
+```text
+python -m unittest discover -s tests -v
+```

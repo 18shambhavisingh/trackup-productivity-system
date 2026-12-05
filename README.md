@@ -1,8 +1,7 @@
 # Track Up — Productivity Management System
 
-A simple menu-driven Python project for managing daily tasks and understanding
-productivity. This project was built for the **BCA 1st Year, 1st Semester**
-capstone project.
+A small menu-driven Python project for managing daily tasks and checking
+progress. It was built for the **BCA 1st Year, 1st Semester** capstone project.
 
 ![Track Up productivity report](docs/screenshots/06_report.png)
 
@@ -14,29 +13,35 @@ The application has the six features described in the project brief:
 
 1. **Add Task** — enter a title, description, category, priority, due date and status.
 2. **View and Manage Tasks** — display all tasks, search, update and delete.
-3. **Save Task Records** — all tasks are stored in `data/tasks.json`.
-4. **Productivity Analysis** — pandas calculates totals, completion percentage,
-   category counts and priority counts.
+3. **Save Task Records** — every change is written to `data/tasks.json`.
+4. **Productivity Analysis** — pandas calculates totals, the completion
+   percentage and category/priority counts.
 5. **Generate Charts** — matplotlib creates the four required charts.
 6. **Exception Handling** — invalid dates, wrong choices, missing files and
    damaged records are handled with clear messages.
+
+The code is deliberately compact: four Python files, plain functions and
+dictionaries, and no classes beyond a few small exceptions.
 
 ---
 
 ## Quick start
 
-You need **Python 3.10 or newer**, plus pandas and matplotlib.
+You need **Python 3.10 or newer**.
 
 ```bash
-# 1. Install the libraries
 python -m pip install -r requirements.txt
-
-# 2. Start the program
 python main.py
 ```
 
 The repository already contains 15 sample tasks in `data/tasks.json`, so the
-reports and charts work immediately.
+report and charts work immediately.
+
+Use your own task file or chart folder if you want:
+
+```bash
+python main.py --data my_tasks.json --charts my_charts
+```
 
 ---
 
@@ -86,7 +91,7 @@ Priority-wise Tasks:
 
 ### Charts
 
-The charts are saved in `output/charts/`.
+Option 7 saves four charts in `output/charts/`.
 
 | Completed vs pending | Tasks by category |
 | --- | --- |
@@ -100,8 +105,8 @@ The charts are saved in `output/charts/`.
 
 ## Task records
 
-Tasks are saved as a JSON list. JSON is used because it is easy to read and
-Python can load it directly into lists and dictionaries.
+Tasks are saved as a JSON list, because JSON is easy to read and Python can load
+it directly into lists and dictionaries.
 
 ```json
 [
@@ -137,17 +142,11 @@ Python can load it directly into lists and dictionaries.
 
 ```text
 trackup-productivity-system/
-├── main.py                     # starts the program
+├── main.py                     # menu, prompts and printing
+├── tasks.py                    # validation and task operations
+├── storage.py                  # read and write tasks.json
+├── reports.py                  # pandas summary, charts and report
 ├── requirements.txt
-├── pytest.ini
-├── trackup/
-│   ├── config.py               # categories, priorities, file paths
-│   ├── storage.py              # read and write tasks.json
-│   ├── manager.py              # validation and task operations
-│   ├── analytics.py            # pandas calculations
-│   ├── charts.py               # four matplotlib charts
-│   ├── reports.py              # text report and screenshot images
-│   └── app.py                  # menu and user input
 ├── data/
 │   └── tasks.json              # saved task records
 ├── output/
@@ -163,8 +162,12 @@ trackup-productivity-system/
 │   ├── generate_sample_data.py
 │   ├── capture_evidence.py
 │   └── generate_pdf_report.py
-└── tests/                      # 46 automated tests
+└── tests/
+    └── test_trackup.py         # 40 automated tests
 ```
+
+Each file has one clear job: `storage.py` only touches the file, `tasks.py`
+only holds task rules, and `main.py` only handles the menu.
 
 ---
 
@@ -174,9 +177,9 @@ trackup-productivity-system/
 | --- | --- |
 | 1. Planning | Decided the task fields, categories, priorities, statuses and menu. |
 | 2. Implementation | Wrote add, view, update, delete and search, with JSON storage. |
-| 3. Analysis | Used pandas for metrics and matplotlib for four charts. |
-| 4. Testing | Wrote 46 automated tests and handled invalid input. |
-| 5. Final submission | Prepared report, screenshots, sample data, charts and PDF. |
+| 3. Analysis | Used pandas for the summary and matplotlib for four charts. |
+| 4. Testing | Wrote 40 automated tests and handled invalid input. |
+| 5. Final submission | Prepared the report, screenshots, sample data, charts and PDF. |
 
 ---
 
@@ -186,8 +189,13 @@ trackup-productivity-system/
 python -m pytest
 ```
 
-**46 tests pass.** They cover validation, file storage, task operations,
-pandas calculations, chart generation, report generation and real menu sessions.
+**40 tests pass.** They cover validation, file storage, task operations, pandas
+calculations, charts, reports and real menu sessions. The same suite runs with
+Python's built-in runner:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 The manual test cases are listed in [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md).
 
@@ -208,7 +216,7 @@ needs only pandas and matplotlib.
 
 ## Documentation
 
-- [Illustrated PDF report](docs/TrackUp_Capstone_Report.pdf) — 13 pages
+- [Illustrated PDF report](docs/TrackUp_Capstone_Report.pdf)
 - [Full project report](docs/REPORT.md)
 - [Manual test plan](docs/TEST_PLAN.md)
 - [Generated productivity report](output/reports/latest_report.md)
